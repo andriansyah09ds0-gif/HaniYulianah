@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spesial Buat Mbeee Dino Rangers-ku! 🦖❤️</title>
+    <style>
+        body {
+            background-color: #ffdeeb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .card {
+            background: #ffffff;
+            border: 4px dashed #ff4757;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 15px 30px rgba(255, 71, 87, 0.2);
+            text-align: center;
+        }
+        .dino-title {
+            color: #2ed573;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px #ff4757;
+        }
+        .text-display {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2d3436;
+            min-height: 180px;
+            text-align: left;
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 5px solid #ff4757;
+            white-space: pre-line;
+        }
+        .btn-bucin {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 10px rgba(255, 71, 87, 0.4);
+            transition: 0.3s;
+            display: none;
+        }
+        .btn-bucin:hover {
+            transform: scale(1.1);
+            background-color: #ff6b81;
+        }
+        .pop-up {
+            display: none;
+            color: #ff4757;
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: loncat 0.5s infinite alternate;
+        }
+        @keyframes loncat {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="dino-title">🦖 Mbeee Dino Rangers System v2.0 🐑</div>
+    <div id="typing-effect" class="text-display"></div>
+    <button id="secret-btn" class="btn-bucin" onclick="munculkanCinta()">KLIK DISINI DONG MBEEE! 💖</button>
+    <div id="love-pop" class="pop-up">🐑 SAYANG BANGET SAMA KAK HANI! 🦖💕❤️✨</div>
+</div>
+
+<script>
+    // Database kalimat bucin
+    const pesanMbeee = [
+        "Hallo Hani Yulianah kesayangan ku... 🥰👋",
+        "Sayangg Banget ke Mbeee Dino Rangers Ku! 🐑🦖💖",
+        "Hari ini denger-denger ada misi negara (baca: ulangan) yaaa? 😱✨",
+        "Pokoknya jangan panik, jangan cemberut! Tatap soalnya terus bilang: 'Kamu emang susah, tapi aku punya pawang yang selalu semangatin aku!' 😎🔥",
+        "Senjata utama hari ini: Otak pinter Mbeee 🧠 + Doa full dari aku 🤲 + Semangat kuadrat 1000%!!! 💪✨",
+        "Inget yaaa sayang, sesusah apa pun pilihan gandanya, pilihan hatiku tetep jatuh ke kamu! 🌸💘",
+        "Semangattt terusss yaaa kesayangan dino! Mbeee Rangers pasti menang!!! 🏆🦖"
+    ];
+
+    let baris = 0;
+    let hurufIdx = 0;
+    const targetDiv = document.getElementById('typing-effect');
+    const tombol = document.getElementById('secret-btn');
+
+    function ketikPesan() {
+        if (baris < pesanMbeee.length) {
+            let kalimatSekarang = pesanMbeee[baris];
+            
+            if (hurufIdx < kalimatSekarang.length) {
+                targetDiv.innerHTML += kalimatSekarang.charAt(hurufIdx);
+                hurufIdx++;
+                setTimeout(ketikPesan, 35); // kecepatan ketik per huruf
+            } else {
+                targetDiv.innerHTML += "<br><br>"; // ganti paragraf baru
+                baris++;
+                hurufIdx = 0;
+                setTimeout(ketikPesan, 600); // jeda antar kalimat
+            }
+        } else {
+            // Munculin tombol interaktif setelah ketikan beres
+            tombol.style.display = "inline-block";
+        }
+    }
+
+    function munculkanCinta() {
+        document.getElementById('love-pop').style.display = "block";
+        tombol.style.display = "none";
+        // Efek ganti warna background biar makin meriah
+        document.body.style.backgroundColor = "#ffb3d1";
+    }
+
+    // Jalankan codingan pas web kebuka
+    window.onload = ketikPesan;
+</script>
+
+</body>
+</html>
